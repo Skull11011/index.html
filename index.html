@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pedido Especial ❤️</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    background:#ffd6e7;
+    font-family:Arial, sans-serif;
+    overflow:hidden;
+}
+
+h1{
+    color:#8b0000;
+    text-align:center;
+    font-size:3rem;
+    margin-bottom:40px;
+    padding:0 20px;
+}
+
+.botoes{
+    position:relative;
+    width:500px;
+    height:200px;
+}
+
+button{
+    padding:15px 30px;
+    font-size:1.2rem;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:0.2s;
+}
+
+#sim{
+    background:#ff4d6d;
+    color:white;
+    margin-right:20px;
+}
+
+#sim:hover{
+    transform:scale(1.1);
+}
+
+#nao{
+    background:#8b0000;
+    color:white;
+    position:absolute;
+    left:280px;
+    top:0;
+}
+
+#mensagem{
+    display:none;
+    margin-top:30px;
+    font-size:2rem;
+    color:#8b0000;
+    font-weight:bold;
+    text-align:center;
+}
+
+.fogo{
+    position:absolute;
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    animation:explodir 1.2s linear forwards;
+}
+
+@keyframes explodir{
+    from{
+        transform:translate(0,0);
+        opacity:1;
+    }
+    to{
+        transform:translate(var(--x), var(--y));
+        opacity:0;
+    }
+}
+</style>
+</head>
+<body>
+
+<h1>Ariadna meu amor aceita se casar comigo?</h1>
+
+<div class="botoes">
+    <button id="sim">sim, claro!</button>
+    <button id="nao">NÃO!</button>
+</div>
+
+<div id="mensagem">
+    ❤️ Eu te amo! ❤️
+</div>
+
+<script>
+const nao = document.getElementById("nao");
+
+function moverBotao(){
+    const largura = window.innerWidth - 150;
+    const altura = window.innerHeight - 100;
+
+    nao.style.left = Math.random() * largura + "px";
+    nao.style.top = Math.random() * altura + "px";
+}
+
+nao.addEventListener("mouseover", moverBotao);
+nao.addEventListener("click", moverBotao);
+
+document.getElementById("sim").addEventListener("click", () => {
+    document.getElementById("mensagem").style.display = "block";
+    criarFogos();
+});
+
+function criarFogos(){
+    for(let i=0; i<250; i++){
+        const particula = document.createElement("div");
+        particula.classList.add("fogo");
+
+        particula.style.background =
+            `hsl(${Math.random()*360},100%,50%)`;
+
+        particula.style.left = window.innerWidth/2 + "px";
+        particula.style.top = window.innerHeight/2 + "px";
+
+        particula.style.setProperty(
+            "--x",
+            (Math.random()-0.5)*800 + "px"
+        );
+
+        particula.style.setProperty(
+            "--y",
+            (Math.random()-0.5)*800 + "px"
+        );
+
+        document.body.appendChild(particula);
+
+        setTimeout(() => {
+            particula.remove();
+        }, 1200);
+    }
+}
+</script>
+
+</body>
+</html>
